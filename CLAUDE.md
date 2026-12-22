@@ -2,6 +2,11 @@
 
 Guidance for Claude when working in this repo.
 
+## The premium look: `premium-ui.css` (22 Dec 2026)
+
+- Zhi Kai: "improve UI, make everything sleek and minimalist but premium". White menu and cards, 1px lines, one accent (#9C2A5C plum), one filled button per card, all under `body.pui`. It mirrors `arcade-ui.css` in polymathlc/cer and polymathlc/math: carry a change across. Bump `premium-ui.css?v=` on every change.
+- The page before sign-in is one heading and two buttons. The old demo and feature sections are still in the markup with `hidden`.
+
 ## 📲 Installable app (Polymath install kit v2.0.0)
 
 - **The offline page carries its icon inline (sw 2.0.1, kit v2.0.1).** `sw.js` answers page loads only, so an
