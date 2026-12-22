@@ -390,21 +390,21 @@
      decoration: this palette deliberately has two accent hues where the old
      one had seven. If you need to distinguish more than two things, reach for
      weight, size or position before reaching for another colour. */
-  --bg: #f5f7f6;
+  --bg: #f7f8fa;
   --surface: #ffffff;
-  --surface-alt: #fafbfa;
-  --border: #e3e6e4;
-  --border-focus: #0b6b4f;
+  --surface-alt: #f7f8fa;
+  --border: #e5e9ee;
+  --border-focus: #9c2a5c;
   /* A ruled line to write ON, not a container edge — darker than --border, or
      the paper's rules read as a faint seam and nothing invites a click. */
   --rule: #aeb4b0;
-  --text: #14161a;
-  --text-muted: #666c71;
-  --text-light: #7f868b;   /* 3.7:1 on white — the lightest that still clears WCAG AA for non-essential text */
-  --primary: #0b6b4f;
-  --primary-hover: #085740;
-  --primary-dark: #064834;
-  --primary-light: #e4f1ec;
+  --text: #16212f;
+  --text-muted: #4a5768;
+  --text-light: #637082;   /* 3.7:1 on white — the lightest that still clears WCAG AA for non-essential text */
+  --primary: #9c2a5c;
+  --primary-hover: #7f214b;
+  --primary-dark: #7f214b;
+  --primary-light: #faedf3;
   /* The one warm accent — brass. Sparingly: AI actions, highlights. */
   --accent: #c08a2e;
   --accent-light: #fdf4e3;
@@ -6290,8 +6290,9 @@ body.wk-clocked-in .page-body { padding-bottom: 104px; }
 .ga-hint { font-size: 0.66rem; line-height: 1.5; color: var(--text-muted); text-align: center; }
 
 </style>
+<link rel="stylesheet" href="premium-ui.css?v=1">
 </head>
-<body>
+<body class="pui">
 
 
 <!-- ==================== PRACTICE-AS-STUDENT SESSION BAR ====================
@@ -6355,68 +6356,27 @@ body.wk-clocked-in .page-body { padding-bottom: 104px; }
 </div>
 
 <!-- ==================== LANDING PAGE ==================== -->
-<div id="landingPage" style="min-height:100vh;background:#fafbfa;font-family:'Plus Jakarta Sans',sans-serif;color:#14161a;">
+<div id="landingPage" style="min-height:100vh;background:#f7f8fa;font-family:'Plus Jakarta Sans',sans-serif;color:#14161a;">
 
-  <!-- Top Nav -->
-  <header style="position:sticky;top:0;width:100%;z-index:50;background:rgba(252,249,244,0.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);">
-    <nav style="display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto;padding:0 2rem;height:80px;">
-      <div style="display:flex;align-items:center;gap:2rem;">
-        <img src="https://dl.dropboxusercontent.com/scl/fi/h40yjlyg8ldefwfaa3dib/polymath-logo-sticker.png?rlkey=o1ra4taqy79gt9t8u096v82zj" alt="English Learning Portal logo" style="height:48px;width:auto;object-fit:contain;" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%228%22 fill=%22%23316342%22/%3E%3Ctext x=%2224%22 y=%2234%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EP%3C/text%3E%3C/svg%3E';">
-        <div style="display:none;gap:1.5rem;align-items:center;" class="lp-desktop-nav">
-          <a href="#" style="font-family:'Space Grotesk',sans-serif;font-weight:500;color:#4a5158;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0b6b4f'" onmouseout="this.style.color='#4a5158'">Courses</a>
-          <a href="#" style="font-family:'Space Grotesk',sans-serif;font-weight:500;color:#4a5158;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0b6b4f'" onmouseout="this.style.color='#4a5158'">Library</a>
-          <a href="#" style="font-family:'Space Grotesk',sans-serif;font-weight:500;color:#4a5158;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0b6b4f'" onmouseout="this.style.color='#4a5158'">About</a>
-          <a href="#" style="font-family:'Space Grotesk',sans-serif;font-weight:500;color:#4a5158;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0b6b4f'" onmouseout="this.style.color='#4a5158'">Pricing</a>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <button onclick="showPage('loginPage')" style="padding:8px 20px;color:#4a5158;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;background:none;border:none;cursor:pointer;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">Log In</button>
-        <button onclick="showPage('registerPage')" style="padding:10px 24px;background:linear-gradient(135deg,#0b6b4f,#0b6b4f);color:#ffffff;border:none;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.875rem;cursor:pointer;box-shadow:0 2px 8px rgba(49,99,66,0.2);transition:all 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">Get Started</button>
-      </div>
-    </nav>
+  <!-- Top bar and hero (22 Dec 2026): one page, two buttons. The old demo, feature
+       cards and menu links that went nowhere are out of sight below (hidden). -->
+  <header class="lp-bar">
+    <img src="https://dl.dropboxusercontent.com/scl/fi/h40yjlyg8ldefwfaa3dib/polymath-logo-sticker.png?rlkey=o1ra4taqy79gt9t8u096v82zj" alt="English Learning Portal logo" class="lp-logo" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%228%22 fill=%22%23316342%22/%3E%3Ctext x=%2224%22 y=%2234%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EP%3C/text%3E%3C/svg%3E';">
+    <button type="button" class="btn btn-ghost" onclick="showPage('loginPage')">Log in</button>
   </header>
 
   <!-- Hero Section -->
-  <section style="position:relative;overflow:hidden;padding:6rem 2rem 5rem;">
-    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
-      <div style="display:flex;flex-direction:column;gap:2rem;">
-        <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:9999px;background:#eef1ef;color:#65625e;font-size:0.75rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;width:fit-content;">
-          <span class="material-symbols-outlined" style="font-size:16px;"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
-          Sage Academic Methodology
-        </div>
-        <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:#14161a;margin:0;">
-          Learn English Better with <span style="color:#0b6b4f;font-style:italic;">Scaffolded Practice</span>
-        </h1>
-        <p style="font-size:1.1rem;color:#414942;max-width:36rem;line-height:1.7;margin:0;opacity:0.9;">
-          Students start with guided fill-in-the-blanks, then switch to fully open-ended answers as confidence grows. Master the language of the exam through iterative mastery.
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:1rem;padding-top:1rem;">
-          <button onclick="showPage('registerPage')" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:linear-gradient(135deg,#0b6b4f,#0b6b4f);color:#ffffff;border:none;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px rgba(49,99,66,0.25);transition:all 0.2s;" onmouseover="this.style.transform='scale(0.98)'" onmouseout="this.style.transform='scale(1)'">
-            Start Student Account
-            <span class="material-symbols-outlined" style="font-size:20px;"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span>
-          </button>
-          <button onclick="showPage('loginPage')" style="padding:14px 32px;background:#eef1ef;color:#14161a;border:none;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='#e3e6e4'" onmouseout="this.style.background='#eef1ef'">
-            Student Sign In
-          </button>
-        </div>
-      </div>
-      <div style="position:relative;">
-        <div class="lp-asymmetric-blob" style="position:absolute;top:-3rem;right:-3rem;width:16rem;height:16rem;background:rgba(157,211,170,0.25);filter:blur(48px);z-index:0;pointer-events:none;"></div>
-        <div style="position:relative;background:#ffffff;padding:1.5rem;border-radius:1.5rem;box-shadow:0 20px 60px rgba(0,0,0,0.1);border:1px solid rgba(193,201,191,0.1);z-index:1;">
-          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpLdETx2ck_doEsZQdHyErJn22XDpN5x6v07Lp__2czakCz0y7N6dI6v9-EicNp8lRl_F14TAp0HeBcXSpcsFKFnno9m9_X0Vgh6uMPKKHLL0YEpOY37kB7po2oxD07i7i8D4k7C2yuedRzHoxkB9ztvhOOjyJx3YdAk7BSyIdPcjDzByK3racP_9jfGtFxEitQKWdhBHD5kNd66SiOVgtOHBkMMY2nv8bpwoOqYjHmw1XP5Sk3qr-VGkQV5Ckazl_GD8j1PlbQmI" alt="Student using the English learning portal" style="width:100%;height:20rem;object-fit:cover;border-radius:12px;" onerror="this.style.display='none'">
-          <div style="margin-top:1.5rem;display:flex;align-items:center;gap:1rem;">
-            <div style="height:8px;flex:1;background:#eef1ef;border-radius:9999px;overflow:hidden;">
-              <div style="height:100%;width:75%;background:#0b6b4f;border-radius:9999px;transition:width 1s;"></div>
-            </div>
-            <span style="font-size:0.75rem;font-weight:700;color:#0b6b4f;white-space:nowrap;">75% Mastery</span>
-          </div>
-        </div>
-      </div>
+  <section class="lp-hero">
+    <h1>Learn English better with scaffolded practice</h1>
+    <p>Start with guided fill-in-the-blanks, then move on to full written answers as your confidence grows.</p>
+    <div class="lp-actions">
+      <button type="button" class="btn btn-primary" onclick="showPage('registerPage')">Start student account</button>
+      <button type="button" class="btn" onclick="showPage('loginPage')">Student sign in</button>
     </div>
   </section>
 
   <!-- Interactive Demo Section -->
-  <section style="background:#f7f9f8;padding:6rem 2rem;position:relative;">
+  <section hidden style="background:#f7f9f8;padding:6rem 2rem;position:relative;">
     <div style="max-width:56rem;margin:0 auto;">
       <div style="text-align:center;margin-bottom:3rem;">
         <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;letter-spacing:-0.02em;color:#14161a;margin:0 0 1rem;">Experience the Scaffold</h2>
@@ -6457,7 +6417,7 @@ body.wk-clocked-in .page-body { padding-bottom: 104px; }
   </section>
 
   <!-- Bento Grid Feature Section -->
-  <section style="padding:6rem 2rem;background:#fafbfa;">
+  <section hidden style="padding:6rem 2rem;background:#fafbfa;">
     <div style="max-width:1280px;margin:0 auto;">
       <div style="display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto;gap:1.5rem;">
         <!-- Large Card -->

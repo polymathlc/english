@@ -1,0 +1,224 @@
+/* The English app's look: sleek, minimalist, premium (22 Dec 2026).
+   White menu and cards on a pale canvas, 1px lines, one accent (#9c2a5c) and one
+   filled button for the thing to do next. The same rules as arcade-ui.css in the
+   Science and Math apps, under body.pui. Screen-only; print keeps its own styles. */
+@media screen {
+  body.pui {
+    /* English */
+    --primary: #9c2a5c; --primary-hover: #7f214b; --primary-dark: #7f214b; --primary-light: #faedf3;
+    --bg: #f7f8fa; --surface: #fff; --surface-alt: #f7f8fa; --border: #e5e9ee; --line-strong: #cfd6de;
+    --text: #16212f; --text-muted: #4a5768; --text-light: #637082;
+    --border-focus: var(--primary); --accent-blue: #1d5b9e; --accent-blue-light: #eaf2fb;
+    --accent-green: #1b6b47; --accent-green-light: #eaf5ef;
+    --accent-orange: #8a5a00; --accent-orange-light: #fbf4e2;
+    --accent-red: #b3322f; --accent-red-light: #fceeed; --accent-purple: #5a41a5;
+    --radius-sm: 9px; --radius-md: 11px; --radius-lg: 16px; --radius-xl: 20px;
+    --shadow-sm: none; --shadow-md: 0 1px 2px #16212f0a, 0 8px 24px #16212f12;
+    --shadow-lg: 0 2px 6px #16212f0f, 0 24px 64px #16212f29;
+    --arcade-highlight: var(--primary-light);
+    /* The side menu. A game's own dark theme swaps these, below. */
+    --side-bg: #fff; --side-line: #e5e9ee; --side-ink: #16212f; --side-ink-2: #4a5768; --side-ink-3: #637082;
+    --side-hover: #f1f3f6; --side-on: var(--primary-light); --side-on-ink: var(--primary);
+    font-size: 16px; background: var(--bg);
+  }
+
+  /* ---- before signing in ---- */
+  #landingPage section[hidden] { display: none; }
+  .lp-bar { display: flex; align-items: center; justify-content: space-between; max-width: 1080px; margin: 0 auto; padding: 18px 24px; }
+  .lp-bar .lp-logo { height: 44px; width: auto; }
+  #landingPage .lp-hero { max-width: 680px; margin: 0 auto; padding: clamp(56px, 13vh, 140px) 24px 72px !important; text-align: center; }
+  .lp-hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); font-weight: 650; line-height: 1.12; letter-spacing: -.032em; color: var(--text); margin: 0 0 20px; text-wrap: balance; }
+  .lp-hero p { font-size: 1.12rem; line-height: 1.6; color: var(--text-muted); max-width: 30em; margin: 0 auto 34px; text-wrap: pretty; }
+  .lp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  body.pui .lp-actions .btn { min-height: 54px; padding: 13px 26px; font-size: 1.05rem; border-radius: 13px; }
+  @media (max-width: 480px) { .lp-actions .btn { width: 100%; justify-content: center; } }
+  #landingPage footer { background: transparent !important; }
+
+  /* ---- side menu ---- */
+  body.pui .sidebar { background: var(--side-bg); border-right: 1px solid var(--side-line); }
+  body.pui .sidebar { color: var(--side-ink); }
+  body.pui .sidebar-brand { min-height: 76px; padding: 16px 18px; border-bottom: 1px solid var(--side-line); }
+  body.pui .sidebar-brand h1 { color: var(--side-ink); font-size: 16px; font-weight: 650; line-height: 1.25; letter-spacing: -.016em; }
+  body.pui .sidebar-brand span { font-family: inherit; color: var(--side-ink-3); letter-spacing: 0; text-transform: none; font-size: 12px; }
+  body.pui .sidebar-brand :is(img, .sidebar-brand-logo) { background: #fff; border-radius: 10px; }
+  body.pui .sidebar-collapse-btn { width: 36px; height: 36px; background: transparent; border-color: transparent; color: var(--side-ink-3); border-radius: 9px; }
+  body.pui .sidebar-collapse-btn:hover { background: var(--side-hover); color: var(--side-ink); }
+  body.pui .sidebar-nav { padding: 14px 12px 26px; scrollbar-color: var(--side-line) transparent; }
+  body.pui :is(.nav-section, .nav-section-label, .nav-bookmarks-title) {
+    font-family: inherit; color: var(--side-ink-3); font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 20px 12px 8px;
+  }
+  body.pui :is(.nav-item, .nav-consult-btn, .nav-group-head) {
+    color: var(--side-ink-2); font-size: 14.5px; font-weight: 520; line-height: 1.35;
+    min-height: 44px; padding: 9px 12px; margin-bottom: 2px; border: 0; border-radius: 10px;
+    transition: background-color .16s ease, color .16s ease;
+  }
+  body.pui .nav-group-head { font-weight: 600; color: var(--side-ink); }
+  body.pui :is(.nav-item, .nav-consult-btn, .nav-group-head):hover { background: var(--side-hover); color: var(--side-ink); }
+  body.pui .nav-item.active { background: var(--side-on); color: var(--side-on-ink); font-weight: 620; }
+  body.pui .nav-group[open] > .nav-group-head { color: var(--side-ink); }
+  body.pui .nav-group.has-active:not([open]) > .nav-group-head { color: var(--side-on-ink); background: var(--side-on); }
+  /* emoji in the menu go quiet, so the page you are on is what stands out */
+  body.pui :is(.nav-item, .nav-group-head, .nav-consult-btn) .ico { font-size: 17px; filter: grayscale(1); opacity: .8; }
+  body.pui :is(.nav-item.active, .nav-item:hover) .ico { filter: none; opacity: 1; }
+  body.pui .nav-group-body, body.pui .nav-arcade-list { border-left: 1px solid var(--side-line); }
+  body.pui .nav-group-badge { font-family: inherit; background: var(--side-hover); color: var(--side-ink-2); font-weight: 600; }
+  body.pui :is(.nav-item, .nav-consult-btn, .nav-group-head):focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+  body.pui :is(.sidebar-footer, .sidebar-foot) { background: transparent; border-top: 1px solid var(--side-line); }
+  body.pui .sidebar-user { color: var(--side-ink-3); }
+  body.pui .sidebar-user b { color: var(--side-ink); font-weight: 620; }
+  body.pui :is(.sidebar-logout-btn, .logout-btn) { background: transparent; color: var(--side-ink-2); border: 1px solid var(--side-line); min-height: 42px; border-radius: 10px; }
+  body.pui :is(.sidebar-logout-btn, .logout-btn):hover { background: var(--side-hover); color: var(--side-ink); }
+  body.pui .sidebar-level { background: transparent; border: 1px solid var(--side-line); }
+  body.pui .sidebar-level label { color: var(--side-ink-2); text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
+  body.pui .sidebar-level p { color: var(--side-ink-3); font-size: 12.5px; }
+
+  /* the pupil's level and points, and the version stamp */
+  body.pui .rpg-side { background: transparent; border: 1px solid var(--side-line); border-radius: 12px; }
+  body.pui .rpg-side:hover { background: var(--side-hover); }
+  body.pui :is(.rpg-side-level, .rpg-side-gold) { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--side-ink); font-variant-numeric: tabular-nums; }
+  body.pui .rpg-side-credits { font-size: 12.5px; line-height: 1.45; margin-top: 6px; }
+  body.pui .rpg-side .rpg-bar { background: var(--side-hover); border: 0; }
+  body.pui .rpg-side :is(div, span):not(.rpg-bar, .rpg-bar *) { color: var(--side-ink-2); }
+  body.pui .sidebar-level :is(select, #studentLevelSelect) { color: var(--side-ink); background-color: var(--side-bg); border-color: var(--side-line); min-height: 42px; }
+  body.pui .sidebar-level :is(select, #studentLevelSelect) option { color: #16212f; background: #fff; }
+  body.pui .app-version { font-family: inherit; letter-spacing: 0; background: transparent; color: #637082; padding: 0 4px; }
+  body.pui .nav-star { width: 32px; height: 32px; }
+  body.pui .nav-star:not(.on) { color: var(--side-ink-3); }
+  body.pui .nav-star.on { color: #b27a00; }
+
+  body.pui a.nav-item { text-decoration: none; }
+  /* the PSLE entry is a menu item like the others, with a quiet star */
+  body.pui .nav-item.nav-psle:not(.active) { background: transparent; border: 0; box-shadow: none; color: var(--side-ink-2); }
+  body.pui .nav-item.nav-psle svg { color: currentColor; }
+  body.pui .nav-item.nav-psle:not(.active):hover { background: var(--side-hover); color: var(--side-ink); }
+  body.pui .nav-item.nav-psle.active { background: var(--side-on); color: var(--side-on-ink); border: 0; box-shadow: none; }
+  body.pui .nav-item.nav-psle :is(.nav-psle-star, svg) { color: inherit; }
+
+  /* ---- page ---- */
+  body.pui :is(.main, .main-content) { min-width: 0; }
+  body.pui :is(.page-header, .topbar) { background: #ffffffeb; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); gap: 14px; }
+  body.pui :is(.page-header h2, .topbar h2, .page-head h3) {
+    font-size: clamp(20px, 1.8vw, 25px); font-weight: 650; line-height: 1.25; letter-spacing: -.022em;
+  }
+  body.pui :is(.page-header, .topbar) h2 { color: #16212f; }
+  body.pui :is(.page-header .subtitle, .page-head p) { color: var(--text-muted); font-size: 14.5px; line-height: 1.6; }
+  body.pui .page-body { max-width: 1220px; }
+  body.pui #page-home .page-body { max-width: 1140px !important; }
+  body.pui .ai-practice-bar:empty { display: none; }
+  /* small labels and counts read as words, not code */
+  body.pui :is(.chip, .ai-badge, .rpg-chip, .q-counter, .worksheet-working-label, .learning-stat span, .learning-list h5, .ai-hint-card h4, .feedback-block h4,
+    .block-badge, .rpg-fighter-lv, .rpg-fighter-hp, .rpg-bar-label, .rpg-bar-cap, .rpg-filter-chip, .rpg-stat-chip span, .rpg-hero-title, .rpg-mini-gold, .rpg-vs,
+    .syl-cover-num b, .syl-sub-key, .syl-lo-code, .rh-meta, .notify-count, .bt-run-line) { font-family: inherit; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  body.pui :is(.worksheet-working-label, .learning-stat span, .learning-list h5, .ai-hint-card h4, .feedback-block h4, .rpg-bar-cap) { text-transform: none; font-size: 13px; color: var(--text-muted); }
+  body.pui .rpg-battle :is(.rpg-bar-cap, .rpg-fighter-lv) { color: #d5dce7; }
+  body.pui .page.active { animation: arcade-page-enter .22s ease-out both; }
+  body.pui :is(.card, .home-card, .block-card, .q-card, .bank-card, .question-card, .stat-card, .rpg-panel) {
+    border: 1px solid var(--border); border-radius: 16px; box-shadow: none; background: var(--surface);
+  }
+  body.pui :is(.card-pad, .worksheet-card, .home-card) { padding: 24px; }
+  body.pui .home-grid { gap: 18px; }
+  body.pui .home-card h3 { color: var(--text); font-size: 16px; font-weight: 640; letter-spacing: -.012em; }
+  body.pui .home-big { color: var(--text); font-size: 36px; font-weight: 650; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  body.pui .home-card.wide { border-top: 1px solid var(--border); }
+  body.pui :is(.section-label, .form-label, .field label) { font-family: inherit; color: var(--text-muted); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  body.pui :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]), textarea, select, .block-edit) {
+    border-color: var(--line-strong); border-width: 1px; border-radius: 10px; color: var(--text);
+  }
+  body.pui :is(input, textarea, select, [contenteditable=true]):focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 32%, transparent); outline-offset: 0; border-color: var(--primary); }
+  body.pui :is(input[type=checkbox], input[type=radio], input[type=range]) { accent-color: var(--primary); }
+  body.pui :is(input[type=checkbox], input[type=radio]):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  body.pui :is(.block-head, .card-header) { background: transparent; border-bottom: 1px solid var(--border); padding: 14px 18px; }
+  body.pui .block-body { padding: 18px; }
+
+  /* ---- buttons: one filled, the rest quiet ---- */
+  body.pui .btn {
+    --button-face: #fff; --button-text: var(--text); --button-line: var(--line-strong); --button-over: #f1f3f6;
+    background: var(--button-face); color: var(--button-text); border: 1px solid var(--button-line); border-radius: 11px;
+    box-shadow: none; font-weight: 590; line-height: 1.35; min-height: 44px; padding: 10px 17px; gap: 8px; position: relative;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  }
+  body.pui :is(.btn-primary, .btn-check) { --button-face: var(--primary); --button-line: var(--primary); --button-text: #fff; --button-over: var(--primary-hover); }
+  body.pui .btn-blue { --button-face: var(--primary-light); --button-line: transparent; --button-text: var(--primary); --button-over: color-mix(in srgb, var(--primary) 16%, #fff); }
+  body.pui .btn-check { --button-face: var(--primary); --button-line: var(--primary); --button-text: #fff; --button-over: var(--primary-hover); }
+  body.pui .btn-green { --button-face: #1b6b47; --button-line: #1b6b47; --button-text: #fff; --button-over: #15563a; }
+  body.pui .btn-orange { --button-face: #fbf4e2; --button-line: transparent; --button-text: #7a5000; --button-over: #f6eacb; }
+  body.pui .btn-danger { --button-face: #fff; --button-line: #ecc9c7; --button-text: #b3322f; --button-over: #fceeed; }
+  body.pui .btn:not(:disabled):not([aria-disabled=true]):hover { background: var(--button-over); color: var(--button-text); transform: none; box-shadow: none; }
+  body.pui .btn:not(:disabled):not([aria-disabled=true]):active { transform: scale(.985); }
+  body.pui .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  body.pui .btn:disabled { opacity: 1; background: #f1f3f6; border-color: #f1f3f6; color: #637082; transform: none; box-shadow: none; cursor: not-allowed; }
+  body.pui .btn-sm { min-height: 40px; padding: 7px 13px; font-size: 14px; border-radius: 10px; }
+  body.pui :is(.icon-btn, .q-nav button) { border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: none; min-height: 42px; background: #fff; }
+  body.pui .icon-btn { min-width: 42px; }
+  body.pui .q-nav button.btn-primary { background: var(--button-face); border-color: var(--button-line); }
+  body.pui .rpg-tabs { gap: 8px; padding-bottom: 4px; }
+  body.pui .rpg-tab { border: 1px solid var(--border); border-radius: 10px; min-height: 42px; font-size: 14px; font-weight: 560; color: var(--text-muted); background: #fff; box-shadow: none; transition: background-color .16s ease; }
+  body.pui .rpg-tab.active { background: var(--primary-light); border-color: transparent; color: var(--primary); }
+  body.pui .rpg-tab:hover { background: #f1f3f6; }
+  body.pui :is(.chip, .block-badge, .rpg-you-tag) { border-radius: 7px; font-size: 12.5px; font-weight: 600; }
+  body.pui :is(.modal-content, .modal-box, .dialog-box) { border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-lg); }
+  body.pui .empty-note { border: 1px solid var(--border); border-radius: 16px; background: #fff; color: var(--text-muted); line-height: 1.7; }
+
+  body.pui .home-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  /* PSLE papers: years and topics as plain cards */
+  body.pui .psle-pick { border: 1px solid var(--border); border-radius: 14px; box-shadow: none; transition: border-color .16s ease, background-color .16s ease; }
+  body.pui .psle-pick:not(.is-empty):hover { transform: none; box-shadow: none; border-color: var(--primary); background: var(--primary-light); }
+  body.pui .psle-pick-year { background: #fff; aspect-ratio: auto; min-height: 116px; }
+  body.pui .psle-pick-eyebrow { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
+  body.pui .psle-pick-title { font-weight: 640; letter-spacing: -.014em; }
+  body.pui .psle-pick-year .psle-pick-title { font-weight: 650; font-variant-numeric: tabular-nums; }
+  body.pui .psle-pick-meta { font-size: 13px; }
+  body.pui .psle-pick.is-empty { opacity: 1; background: #f1f3f6; border-color: transparent; }
+  body.pui .psle-pick.is-empty :is(.psle-pick-title, .psle-pick-eyebrow, .psle-pick-meta) { color: #637082; }
+  body.pui .psle-group-head { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+  /* the helper in the corner waits quietly: no bobbing, no ring, smaller on a phone */
+  body.pui #ainsteinBubble:not(.dragging) { animation: none; box-shadow: 0 2px 6px #16212f1f, 0 10px 28px #16212f24; }
+  body.pui #ainsteinBubble::before { display: none; }
+  body.pui #ainsteinBubble:not(.dragging):hover { transform: scale(1.03); }
+  body.pui #ainsteinBubble:hover img { animation: none; }
+  @media (max-width: 680px) { body.pui #ainsteinBubble { width: 56px; height: 56px; } }
+
+  /* ---- the game strip above a question: one flat ink card ---- */
+  body.pui .rpg-battle-card { background: #1b2736; border: 0; border-radius: 14px; box-shadow: none; }
+
+  /* ---- prizes and leaderboard ---- */
+  body.pui .arcade-prize-details { margin-bottom: 18px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+  body.pui .arcade-prize-details > summary { cursor: pointer; padding: 15px 18px; color: var(--text); font-size: 14.5px; font-weight: 600; }
+  body.pui .arcade-prize-details > summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  body.pui .arcade-prize-details .rpg-prize-banner { border: 0; margin: 0; border-radius: 0 0 13px 13px; }
+  body.pui .rpg-board-row {
+    border: 1px solid var(--border); border-radius: 14px; background: #fff; margin-bottom: 8px; padding: 14px 16px; gap: 14px; box-shadow: none;
+    animation: arcade-rank-enter .3s ease-out var(--arcade-delay, 0ms) both;
+  }
+  body.pui .rpg-board-row[data-arcade-rank="1"] { background: #fbf4e2; border-color: #ecdcb0; }
+  body.pui .rpg-board-row[data-arcade-rank="2"] { background: #f4f6f9; }
+  body.pui .rpg-board-row[data-arcade-rank="3"] { background: #fcf3ec; border-color: #efdccd; }
+  body.pui .rpg-board-row.me { outline: 2px solid var(--primary); outline-offset: 0; }
+  body.pui .rpg-board-rank { font-size: 20px; font-weight: 640; width: 42px; font-variant-numeric: tabular-nums; }
+  body.pui .rpg-board-name { font-size: 15.5px; }
+  body.pui .rpg-board-meta { font-family: inherit; font-size: 13px; white-space: normal; }
+  body.pui .rpg-board-xp { font-family: inherit; font-size: 19px; font-weight: 640; color: var(--text); font-variant-numeric: tabular-nums; }
+  body.pui .rpg-board-xp span { font-family: inherit; font-size: 12.5px; }
+  body.pui .rpg-board-prize { font-size: 12.5px; }
+  body.pui .rpg-houses { background: #fff; padding: 20px; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 20px; }
+  body.pui :is(.rpg-house-bar, .home-bar) { height: 8px; border-radius: 6px; background: #eceff3; }
+  body.pui .rpg-house-bar > div { transform-origin: left; animation: arcade-score-fill .5s ease-out both; }
+  @keyframes arcade-page-enter { from { opacity: .6; } to { opacity: 1; } }
+  @keyframes arcade-rank-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes arcade-score-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 680px) {
+    body.pui :is(.card-pad, .worksheet-card, .home-card) { padding: 18px 16px; }
+    body.pui .topbar { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+    body.pui .topbar .ai-badge { display: none; }
+    body.pui .rpg-board-row { flex-wrap: wrap; padding: 12px; gap: 9px; }
+    body.pui .rpg-board-ava { width: 36px; }
+    body.pui .rpg-board-main { flex-basis: calc(100% - 115px); }
+    body.pui .rpg-board-xp { margin-left: auto; }
+    body.pui .rpg-board-prize { margin-left: 51px; }
+    body.pui .rpg-board-name { white-space: normal; overflow-wrap: anywhere; }
+    body.pui .btn { max-width: 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.pui *, body.pui *::before, body.pui *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
