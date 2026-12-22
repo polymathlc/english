@@ -64,6 +64,9 @@
   body.pui .nav-group-badge { font-family: inherit; background: var(--side-hover); color: var(--side-ink-2); font-weight: 600; }
   body.pui :is(.nav-item, .nav-consult-btn, .nav-group-head):focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
   body.pui :is(.sidebar-footer, .sidebar-foot) { background: transparent; border-top: 1px solid var(--side-line); }
+  /* The signed-in name has white written into the page, from when this menu was dark. */
+  body.pui .sidebar-footer > div:not(.avatar) > div:first-child { color: var(--side-ink) !important; font-weight: 620; }
+  body.pui .sidebar-footer > div:not(.avatar) > div + div { color: var(--side-ink-3) !important; }
   body.pui .sidebar-user { color: var(--side-ink-3); }
   body.pui .sidebar-user b { color: var(--side-ink); font-weight: 620; }
   body.pui :is(.sidebar-logout-btn, .logout-btn) { background: transparent; color: var(--side-ink-2); border: 1px solid var(--side-line); min-height: 42px; border-radius: 10px; }
