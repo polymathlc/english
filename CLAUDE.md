@@ -73,7 +73,7 @@ CI is `.github/workflows/installable-app.yml`. After touching any of it, run:
 
 ## AI defaults (v1.47.0)
 
-Text, vision and thinking default to `gpt-6.1-sol`, through the authenticated
+Text, vision and thinking default to `gpt-6.3-astra`, through the authenticated
 `askOpenAi` callable in `polymathlc/math/functions`. The automatic provider
 order is OpenAI → Gemini → Kimi. Dedicated speech and image-generation models
 remain specialised. New widget blocks follow the shared engine; explicit
@@ -3171,3 +3171,7 @@ gate and read by the page. **Top 3 each month win a $10 voucher.**
   The prize is awarded by a teacher reading the board, never paid out by the
   rules.
 - Run **`node tools/journey-board-tests.mjs`** after touching any of it.
+
+## Newest models (v1.50.0, 2 Jan 2027)
+
+Zhi Kai: "update all chatgpt models to astra 6.3 except decision and image models. gemini update to latest neon models" and "edit in a way that all student facing aspects are unchanged". ChatGPT is `gpt-6.3-astra` (one lift per device, `astra63`; the gpt-4 models stop on 14 Jan 2027 and are always moved). Gemini, the backup, is `gemini-4-neon`, whose thinking counts inside `maxOutputTokens`, so `AI_THINK_ROOM` is added to every budget. Pictures and speech keep their own models.
