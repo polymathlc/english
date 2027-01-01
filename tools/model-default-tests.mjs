@@ -57,26 +57,26 @@ function fixture(saved = {}, failures = {}, sharedData = null) {
 
 test('fresh devices use GPT 6.1 Sol and OpenAI > Gemini > Kimi', async () => {
   const f = fixture();
-  assert.equal(f.run('getOpenAiModel()'), 'gpt-6.3-astra');
+  assert.equal(f.run('getOpenAiModel()'), 'gpt-6.1-sol');
   assert.equal(f.run('aiEngineOrder().join()'), 'openai,gemini,kimi');
   assert.equal(await f.run("askGemini('Explain this')"), 'openai reply');
-  assert.equal(f.calls[0].payload.model, 'gpt-6.3-astra');
+  assert.equal(f.calls[0].payload.model, 'gpt-6.1-sol');
   assert.equal(f.calls[0].payload.reasoningEffort, 'low');
   assert.ok(!('temperature' in f.calls[0].payload));
 });
 
 test('old persisted defaults migrate once, manual model selections survive', () => {
-  for (const oldModel of ['gpt-5.6-sol', 'gpt-6-astra', 'gpt-6.1-sol']) {
+  for (const oldModel of ['gpt-5.6-sol', 'gpt-6-astra', 'gpt-6.3-astra']) {
     const f = fixture({ eng_openai_model: oldModel, eng_ai_engine: 'gemini', eng_openai_model_gen: 'astra' });
-    assert.equal(f.run('getOpenAiModel()'), 'gpt-6.3-astra');
+    assert.equal(f.run('getOpenAiModel()'), 'gpt-6.1-sol');
     assert.equal(f.run('getAiEngine()'), 'openai');
-    assert.equal(f.values.get('eng_openai_model_gen'), 'astra63');
+    assert.equal(f.values.get('eng_openai_model_gen'), 'sol61b');
   }
   const f = fixture({ eng_openai_model: 'gpt-6-astra', eng_openai_model_choice: 'manual', eng_ai_engine: 'gemini', eng_ai_engine_choice: 'manual' });
   assert.equal(f.run('getOpenAiModel()'), 'gpt-6-astra');
   assert.equal(f.run('getAiEngine()'), 'gemini');
-  assert.equal(fixture({ eng_openai_model: 'gpt-4o', eng_openai_model_choice: 'manual' }).run('getOpenAiModel()'), 'gpt-6.3-astra', 'a model that stops on 14 Jan 2027 always moves');
-  const upgraded = fixture({ eng_openai_model: 'gpt-6-astra', eng_openai_model_gen: 'astra63' });
+  assert.equal(fixture({ eng_openai_model: 'gpt-4o', eng_openai_model_choice: 'manual' }).run('getOpenAiModel()'), 'gpt-6.1-sol', 'a model that stops on 14 Jan 2027 always moves');
+  const upgraded = fixture({ eng_openai_model: 'gpt-6-astra', eng_openai_model_gen: 'sol61b' });
   assert.equal(upgraded.run('getOpenAiModel()'), 'gpt-6-astra');
 });
 
@@ -96,7 +96,7 @@ test('vision carries the image and reasoning to ChatGPT without a browser key', 
   assert.equal(await f.run("askGeminiVision('Read the image', [{ mimeType: 'image/png', data: 'pixels' }], { json: true })"), 'openai reply');
   assert.deepEqual(JSON.parse(JSON.stringify(f.calls[0].payload.media)), [{ mimeType: 'image/png', data: 'pixels' }]);
   assert.equal(f.calls[0].payload.json, true);
-  assert.equal(f.calls[0].payload.model, 'gpt-6.3-astra');
+  assert.equal(f.calls[0].payload.model, 'gpt-6.1-sol');
 });
 
 test('OpenAI failure falls back to Gemini with the complete image', async () => {
@@ -126,7 +126,7 @@ test('browser fallback sends correct GPT reasoning, image and JSON shape', async
   const f = fixture({ eng_openai_key: 'mock-key' }, { openai: new Error('server down') });
   assert.equal(await f.run("askGeminiVision('Reply as JSON', [{ mimeType: 'image/png', data: 'pixels' }], { json: true })"), 'openaiKey reply');
   const body = f.calls[1].payload;
-  assert.equal(body.model, 'gpt-6.3-astra');
+  assert.equal(body.model, 'gpt-6.1-sol');
   assert.equal(body.reasoning_effort, 'low');
   assert.equal(body.messages[0].content[1].image_url.url, 'data:image/png;base64,pixels');
   assert.equal(body.response_format.type, 'json_object');
