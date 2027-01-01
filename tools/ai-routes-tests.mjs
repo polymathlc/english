@@ -40,7 +40,7 @@ const api = new Function(`
 var _pref = 'gemini', _key = '', _gemini = true, _kimiKey = '', _kimiOk = true;
 function getAiEngine() { return _pref; }
 function getOpenAiKey() { return _key; }
-function getOpenAiModel() { return 'gpt-6.1-sol'; }
+function getOpenAiModel() { return 'gpt-6.3-astra'; }
 var localStorage = {
   getItem: function (k) { return /kimi_key/.test(k) ? _kimiKey : ''; },
   setItem: function () {}, removeItem: function () {}
@@ -53,7 +53,7 @@ async function fetch(url) {
 }
 var geminiModel = { generateContent: () => ({ response: { text: () => 'gemini said so' } }) };
 Object.defineProperty(globalThis, 'x', { value: 1, configurable: true });
-var app = {}, AI_THINK_MIN = 'low';
+var app = {}, AI_THINK_MIN = 'low', AI_THINK_ROOM = 4096, AI_MAX_OUTPUT = 65536;
 function getFunctions() { return {}; }
 function httpsCallable(_f, name) { return async () => ({ data: { text: name === 'askKimi' ? 'kimi server said so' : 'server said so' } }); }
 async function askOpenAI() { return 'device key said so'; }

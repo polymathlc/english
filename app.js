@@ -125,15 +125,18 @@ const WORKSESSIONS_COL = 'enWorkSessions';
 //         Until a real key is pasted, App Check stays off and AI still
 //         works while App Check enforcement is disabled.
 const RECAPTCHA_SITE_KEY = "6Le98gwtAAAAAAzkjJTZXFM5D8tpjx_P4rtRuhuH";
-const AI_MODEL = "gemini-3.8-flash"; // best Flash-tier reasoning; same speed/price band as 3.7 Flash
+const AI_MODEL = "gemini-4-neon"; // Gemini 4 Neon: Google's strongest stable model, the backup behind ChatGPT
 // The FLOOR of the thinking scale, and the only one this app asks for by
-// default. Gemini 3.8 Flash keeps 3.7's scale: it still rejects the "minimal"
+// default. Gemini 4 Neon keeps 3.7's scale: it still rejects the "minimal"
 // level 3.6 accepted — sending it comes back 400 INVALID_ARGUMENT, so every
 // call in the app would fail.
-// The scale is low / medium / high (medium is the model's own default); "low"
+// The scale is low / medium / high (high is the model's own default); "low"
 // is the nearest thing to the old "minimal" and keeps the token budget going
 // to the answer rather than to reasoning. Change the model, change this.
 const AI_THINK_MIN = "low";
+// Neon always thinks, and its thinking is counted inside maxOutputTokens, so every
+// call gets this much on top of the answer's own budget, up to the model's ceiling.
+const AI_THINK_ROOM = 4096, AI_MAX_OUTPUT = 65536;
 
 if (RECAPTCHA_SITE_KEY && !RECAPTCHA_SITE_KEY.startsWith("PASTE_")) {
   try {
@@ -256,9 +259,9 @@ function transcribeRouteNote() {
 // ChatGPT powers text, vision and thinking by default. Gemini and Kimi remain
 // automatic backups; the server holds the keys for signed-in students.
 const AI_ENGINE_STORE = { engine: 'eng_ai_engine', key: 'eng_openai_key', model: 'eng_openai_model', imageModel: 'eng_openai_image_model', kimiKey: 'eng_kimi_key', kimiModel: 'eng_kimi_model', modelGen: 'eng_openai_model_gen', modelChoice: 'eng_openai_model_choice', engineChoice: 'eng_ai_engine_choice' };
-const OPENAI_DEFAULT_MODEL = 'gpt-6.1-sol';
+const OPENAI_DEFAULT_MODEL = 'gpt-6.3-astra';
 /* A REASONING MODEL IS A FAMILY, NOT ONE ID, and this is the one place the
-   family is named. gpt-5.x and gpt-6.1-sol behave identically where the
+   family is named. gpt-5.x and gpt-6.3-astra behave identically where the
    request SHAPE is concerned — both take `reasoning_effort` and both REFUSE a
    temperature — so a gate written as /^gpt-5/ does not merely miss the newer
    model, it sends it the WRONG REQUEST: a temperature it answers with a 400,
@@ -273,14 +276,16 @@ const OPENAI_REASONING_RE = /^(gpt-[5-9]|o[1-9])/;
    that was only ever a default is lifted to the new one ONCE, per device, and
    the flag is what makes a DELIBERATE pick of the old model stick: it is still
    in the dropdown, and choosing it there has to mean something. */
-const OPENAI_SUPERSEDED_MODELS = ['gpt-5.6-sol', 'gpt-6-astra'];
-const OPENAI_MODEL_GEN = 'sol61';
+const OPENAI_SUPERSEDED_MODELS = ['gpt-5.6-sol', 'gpt-6-astra', 'gpt-6.1-sol'];
+// OpenAI switches these off on 14 Jan 2027, so one still saved is moved even when it was picked by hand.
+const OPENAI_RETIRED_MODELS = ['gpt-4o', 'gpt-4o-mini', 'gpt-4.1', 'gpt-4.1-mini'];
+const OPENAI_MODEL_GEN = 'astra63';
 (function _openAiLiftDefaultOnce() {
   try {
     if (localStorage.getItem(AI_ENGINE_STORE.modelGen) === OPENAI_MODEL_GEN) return;
     localStorage.setItem(AI_ENGINE_STORE.modelGen, OPENAI_MODEL_GEN);
     const m = (localStorage.getItem(AI_ENGINE_STORE.model) || '').trim();
-    if (m && OPENAI_SUPERSEDED_MODELS.indexOf(m) >= 0 && localStorage.getItem(AI_ENGINE_STORE.modelChoice) !== 'manual') localStorage.setItem(AI_ENGINE_STORE.model, OPENAI_DEFAULT_MODEL);
+    if (m && (OPENAI_RETIRED_MODELS.indexOf(m) >= 0 || (OPENAI_SUPERSEDED_MODELS.indexOf(m) >= 0 && localStorage.getItem(AI_ENGINE_STORE.modelChoice) !== 'manual'))) localStorage.setItem(AI_ENGINE_STORE.model, OPENAI_DEFAULT_MODEL);
   } catch (e) { /* private browsing: nothing is stored, so there is nothing to lift */ }
 })();
 function getAiEngine() {
@@ -723,7 +728,7 @@ async function askGeminiDirect(prompt, media, { maxOutputTokens = 512, temperatu
   if (!geminiModel) throw new Error('AI is not configured yet');
   const parts = [{ text: prompt }];
   (media || []).forEach(m => parts.push({ inlineData: { mimeType: m.mimeType, data: m.data } }));
-  const generationConfig = { maxOutputTokens, temperature, thinkingConfig: { thinkingLevel } };
+  const generationConfig = { maxOutputTokens: Math.min(AI_MAX_OUTPUT, maxOutputTokens + AI_THINK_ROOM), temperature, thinkingConfig: { thinkingLevel } };
   if (json) generationConfig.responseMimeType = 'application/json';
   const res = await geminiModel.generateContent({ contents: [{ role: 'user', parts }], generationConfig });
   return (res.response.text() || '').trim();
@@ -2409,7 +2414,7 @@ async function enterApp(user) {
 
 // App version shown to admins in the sidebar. BUMP THIS on every change you
 // deploy (see CLAUDE.md) so the admin can confirm the latest build is live.
-const APP_VERSION = 'v1.49.1';
+const APP_VERSION = 'v1.50.0';
 
 // =====================================================================
 // THE SUBJECT SWITCHER — one student, four subjects (v2.6.0)
