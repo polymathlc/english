@@ -74,6 +74,9 @@ CI is `.github/workflows/installable-app.yml`. After touching any of it, run:
 ## AI defaults (v1.47.0)
 
 Text, vision and thinking default to `gpt-6.3-astra`, through the authenticated
+
+**Since v1.51.0 ChatGPT is GPT-6.1 Sol again** (value test, 2 Jan 2027: same marks as GPT-6.3 Astra at about a quarter of the price); what is written here about Astra as the default is older.
+
 `askOpenAi` callable in `polymathlc/math/functions`. The automatic provider
 order is OpenAI → Gemini → Kimi. Dedicated speech and image-generation models
 remain specialised. New widget blocks follow the shared engine; explicit
